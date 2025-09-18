@@ -56,13 +56,15 @@ defmodule Mix.Tasks.Orbit.Init do
           #{namespace}.Endpoint
         ]
 
-    2. Add configuration:
+    2. Add configuration(create config dir and files if needed):
 
         # config/config.exs
         config :mime, :types, %{
           "text/gemini" => ["gmi"]
         }
-
+        
+        # check that app name is atom; may display as string
+        # ensure atom for app name in config,certfile,keyfile lines
         # config/runtime.exs
         config :#{otp_app}, #{namespace}.Endpoint,
           certfile: Path.join([Application.app_dir(:#{otp_app}, "priv"), "tls", "localhost.crt"]),
